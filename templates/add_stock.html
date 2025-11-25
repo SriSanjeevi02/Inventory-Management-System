@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Add Stock — Stationery Inventory{% endblock %}
+{% block content %}
+  <section class="card-form">
+    <h2><i class="fa-solid fa-plus"></i> Add Stock</h2>
+    <form method="post" id="addStockForm">
+      <label for="product"><i class="fa-solid fa-box"></i> <span data-tooltip="Choose a product to add stock">Select Product</span></label>
+      <select name="product" id="product" required data-tooltip="Dropdown of all products">
+        {% for p in stock %}
+          <option value="{{ p.name }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+      <label for="quantity"><i class="fa-solid fa-sort-numeric-up"></i> <span data-tooltip="Enter the quantity to add">Quantity to Add</span></label>
+      <input type="number" name="quantity" id="quantity" min="1" required data-tooltip="Type the number of items to add">
+      <button class="btn" data-tooltip="Click to add stock"><i class="fa-solid fa-plus"></i> Add to Inventory</button>
+    </form>
+  </section>
+{% endblock %}

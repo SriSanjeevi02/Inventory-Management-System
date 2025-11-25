@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Blue Ballpoint Pen",
+    "quantity": 120,
+    "image": "images/fine-grip-blue-ball-pen-for-smooth-hand-writing-use-in-school-and-office-885.jpg"
+  },
+  {
+    "name": "A4 Notebook",
+    "quantity": 75,
+    "image": "images/51qbF79ow0L._AC_UF1000,1000_QL80_.jpg"
+  },
+  {
+    "name": "Stapler",
+    "quantity": 30,
+    "image": "images/MINI-10.webp"
+  },
+  {
+    "name": "Highlighter Set",
+    "quantity": 40,
+    "image": "images/61DNYutKanL.jpg"
+  },
+  {
+    "name": "Sticky Notes",
+    "quantity": 200,
+    "image": "images/61wIsNvhGgL.jpg"
+  }
+]

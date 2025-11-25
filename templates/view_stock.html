@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}View Stock — Stationery Inventory{% endblock %}
+{% block content %}
+  <h2>Current Stock</h2>
+  <div class="stock-list">
+    <div class="product-card">
+      <img class="product-image" src="{{ url_for('static', filename='images/images/fine-grip-blue-ball-pen-for-smooth-hand-writing-use-in-school-and-office-885.jpg') }}" alt="Blue Ballpoint Pen">
+      <h3>Blue Ballpoint Pen</h3>
+      <p>Quantity: 120</p>
+    </div>
+    <div class="product-card">
+      <img class="product-image" src="{{ url_for('static', filename='images/images/51qbF79ow0L._AC_UF1000,1000_QL80_.jpg') }}" alt="A4 Notebook">
+      <h3>A4 Notebook</h3>
+      <p>Quantity: 75</p>
+    </div>
+    <div class="product-card">
+      <img class="product-image" src="{{ url_for('static', filename='images/images/MINI-10.webp') }}" alt="Stapler">
+      <h3>Stapler</h3>
+      <p>Quantity: 30</p>
+    </div>
+    <div class="product-card">
+      <img class="product-image" src="{{ url_for('static', filename='images/images/61DNYutKanL.jpg') }}" alt="Highlighter Set">
+      <h3>Highlighter Set</h3>
+      <p>Quantity: 40</p>
+    </div>
+    <div class="product-card">
+      <img class="product-image" src="{{ url_for('static', filename='images/images/61wIsNvhGgL.jpg') }}" alt="Sticky Notes">
+      <h3>Sticky Notes</h3>
+      <p>Quantity: 200</p>
+    </div>
+  </div>
+{% endblock %}

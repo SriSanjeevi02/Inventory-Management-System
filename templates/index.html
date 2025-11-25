@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Stationery Inventory{% endblock %}
+{% block content %}
+  <section class="dashboard-banner vibrant-gradient animate-fade-in">
+    <img src="{{ url_for('static', filename='images/images/promo-banner-with-stack-of-books-globe-inkwell-quill-plant-lantern-ebook-world-book-day-bookstore-bookshop-library-book-lover-bibliophile-education-for-poster-cover-advertising-vector.jpg') }}" alt="Banner" class="banner-image animate-slide-in">
+    <div class="banner-title">
+      <h1 class="modern-font animate-pop">Stationery Inventory Dashboard <i class="fa-solid fa-pen-nib"></i></h1>
+      <p class="banner-desc animate-fade-in">Track, manage, and analyze your stock in a vibrant, professional interface.</p>
+    </div>
+  </section>
+  <section class="dashboard-main">
+    <div class="dashboard-stats">
+      <div class="stat-card stat-card-blue animate-pop">
+        <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value">{{ total_products }}</div>
+      </div>
+      <div class="stat-card stat-card-pink animate-pop">
+        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-label">Low Stock</div>
+        <div class="stat-value"><a href="{{ url_for('view_stock') }}" class="low-stock-link">{{ low_stock|length if low_stock is defined else 0 }}</a></div>
+      </div>
+      <div class="stat-card stat-card-green animate-pop">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-label">Recent Activity</div>
+        <div class="stat-value">{{ recent_activity|length if recent_activity is defined else 0 }}</div>
+      </div>
+    </div>
+    <div class="dashboard-chart animate-fade-in">
+      <canvas id="stockChart" width="600" height="220"></canvas>
+    </div>
+    <div class="dashboard-activity animate-slide-in">
+      <h3><i class="fa-solid fa-clock"></i> Recent Activity</h3>
+      <ul>
+        {% for act in recent_activity %}
+          <li><span class="activity-action">{{ act.action }}</span> <span class="activity-product">{{ act.product }}</span> <span class="activity-qty">({{ act.qty }})</span></li>
+        {% else %}
+          <li>No recent activity.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  <section class="dashboard-welcome animate-fade-in">
+    <h2 class="modern-font">Welcome to your Inventory Dashboard <i class="fa-solid fa-star"></i></h2>
+    <p>Manage all your stationery items, sales, and reports from one place!</p>
+  </section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="text/javascript">
+const productNames = JSON.parse('{{ product_names|tojson|safe }}');
+const productQuantities = JSON.parse('{{ product_quantities|tojson|safe }}');
+const ctx = document.getElementById('stockChart').getContext('2d');
+const stockChart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: productNames,
+    datasets: [{
+      label: 'Stock Levels',
+      data: productQuantities,
+      backgroundColor: [
+        '#0078d7', '#d70022', '#00c896', '#ffb400', '#a259ff', '#ff61a6'
+      ],
+      borderRadius: 12,
+      borderWidth: 2,
+      borderColor: '#fff',
+      hoverBackgroundColor: '#ffb400',
+      hoverBorderColor: '#0078d7',
+      animation: {
+        duration: 1200,
+        easing: 'easeOutBounce'
+      }
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } },
+    animation: {
+      duration: 1200,
+      easing: 'easeOutBounce'
+    }
+  }
+});
+</script>
+{% endblock %}

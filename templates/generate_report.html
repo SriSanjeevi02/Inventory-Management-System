@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Inventory Report — Stationery Inventory{% endblock %}
+{% block content %}
+  <h2>Inventory Report</h2>
+  <table class="report-table">
+    <tr><th>Product</th><th>Quantity</th></tr>
+    {% for p in stock %}
+      <tr{% if p.quantity < 20 %} class="low-stock"{% endif %}>
+        <td>{{ p.name }}</td>
+        <td>{{ p.quantity }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p class="report-total">Total Items in Stock: <span>{{ total }}</span></p>
+  {% if low %}
+    <p class="report-low">Low Stock Alert: {{ low|join(', ') }}</p>
+  {% endif %}
+{% endblock %}

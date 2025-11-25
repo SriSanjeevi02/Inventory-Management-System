@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Record Sale — Stationery Inventory{% endblock %}
+{% block content %}
+  <section class="card-form">
+    <h2><i class="fa-solid fa-cash-register"></i> Record Sale</h2>
+    <form method="post" id="recordSaleForm">
+      <label for="product"><i class="fa-solid fa-box"></i> <span data-tooltip="Choose a product to record a sale">Select Product</span></label>
+      <select name="product" id="product" required data-tooltip="Dropdown of all products">
+        {% for p in stock %}
+          <option value="{{ p.name }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+      <label for="quantity"><i class="fa-solid fa-sort-numeric-down"></i> <span data-tooltip="Enter the quantity sold">Quantity Sold</span></label>
+      <input type="number" name="quantity" id="quantity" min="1" required data-tooltip="Type the number of items sold">
+      <button class="btn" data-tooltip="Click to record sale"><i class="fa-solid fa-cash-register"></i> Record Sale</button>
+    </form>
+  </section>
+{% endblock %}

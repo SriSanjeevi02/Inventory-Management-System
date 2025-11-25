@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Stationery Inventory{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-material-ui/material-ui.min.css">
+</head>
+<body>
+  <header>
+    <h1>📘 Stationery Inventory Management System</h1>
+  </header>
+  <nav>
+    <a href="{{ url_for('index') }}" class="home"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="{{ url_for('add_stock') }}" class="add-stock"><i class="fa-solid fa-plus"></i> Add Stock</a>
+    <a href="{{ url_for('record_sale') }}" class="record-sale"><i class="fa-solid fa-cash-register"></i> Record Sale</a>
+    <a href="{{ url_for('view_stock') }}" class="view-stock"><i class="fa-solid fa-box"></i> View Stock</a>
+    <a href="{{ url_for('generate_report') }}" class="generate-report"><i class="fa-solid fa-chart-bar"></i> Generate Report</a>
+    <form method="post" action="{{ url_for('reset_data') }}" style="display:inline;float:right;margin-left:24px;">
+      <button class="btn-reset" title="Reset all data" onclick="return confirm('Reset all stock data?')">Reset Data</button>
+    </form>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>© 2025 Stationery Shop | Built with ❤️</p>
+  </footer>
+  {% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    // Tooltip initialization
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('[data-tooltip]').forEach(function(el) {
+        el.addEventListener('mouseenter', function() {
+          const tip = document.createElement('div');
+          tip.className = 'custom-tooltip';
+          tip.textContent = el.getAttribute('data-tooltip');
+          document.body.appendChild(tip);
+          const rect = el.getBoundingClientRect();
+          tip.style.left = rect.left + window.scrollX + 'px';
+          tip.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+        });
+        el.addEventListener('mouseleave', function() {
+          document.querySelectorAll('.custom-tooltip').forEach(t => t.remove());
+        });
+      });
+    });
+    // Success modal for flash messages
+    document.addEventListener('DOMContentLoaded', function() {
+      const flashes = document.querySelectorAll('.flash.success');
+      flashes.forEach(function(flash) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Success!',
+          text: flash.textContent,
+          showConfirmButton: false,
+          timer: 1800,
+          toast: true,
+          position: 'top-end',
+          customClass: { popup: 'swal2-material-ui' }
+        });
+        flash.style.display = 'none';
+      });
+    });
+  </script>
+  {% endblock %}
+</body>
+</html>
